@@ -38,7 +38,14 @@ jobs:
         run: pip install -r requirements.txt
 
       - name: Run DVC pipeline (train, compare, select champion, evaluate)
-        run: dvc repro
+        run: |
+          git rm -f --cached --ignore-unmatch \
+            reports/metrics.json \
+            reports/evaluation_details.json \
+            reports/model_selection.json \
+            reports/model_comparison.csv \
+            reports/model_comparison.md
+          dvc repro
 
       - name: Show metrics
         run: dvc metrics show
