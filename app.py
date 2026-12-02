@@ -58,7 +58,7 @@ DEFAULT_SAMPLE_DIR = getattr(_drift_mod, "DEFAULT_SAMPLE_DIR", BASE_DIR / "data"
 run_drift_monitoring = getattr(_drift_mod, "run_drift_monitoring", None)
 generate_sample_datasets = getattr(_drift_mod, "generate_sample_datasets", None)
 
-MODEL_PATH = BASE_DIR / "models" / "model.pkl"
+MODEL_PATH = BASE_DIR / "model.pkl"
 METRICS_PATH = BASE_DIR / "reports" / "metrics.json"
 SELECTION_PATH = BASE_DIR / "reports" / "model_selection.json"
 COMPARISON_CSV_PATH = BASE_DIR / "reports" / "model_comparison.csv"
@@ -125,7 +125,7 @@ def main():
     model = load_champion_model(MODEL_PATH)
     if model is None:
         st.error(
-            f"Champion model not found at `{MODEL_PATH}`. Commit `models/model.pkl` "
+            f"Champion model not found at `{MODEL_PATH}`. Commit `model.pkl` "
             "or run your training pipeline first."
         )
         st.stop()

@@ -11,7 +11,6 @@ __pycache__/
 
 data/
 src/
-reports/
 mlruns/
 mlartifacts/
 iris_pipeline_hpt.py
@@ -22,4 +21,4 @@ requirements-dvc.txt
 README.md
 
 models/*
-!models/model.pkl
+!model.pkl
