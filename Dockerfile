@@ -7,7 +7,7 @@ RUN pip install --no-cache-dir -r requirements.txt
 
 # Needs models/model.pkl from `dvc repro` BEFORE docker build
 COPY app.py .
-COPY models/model.pkl models/model.pkl
+COPY model.pkl .
 
 EXPOSE 8501
 
