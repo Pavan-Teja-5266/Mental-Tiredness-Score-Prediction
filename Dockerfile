@@ -5,9 +5,12 @@ WORKDIR /app
 COPY requirements.txt .
 RUN pip install --no-cache-dir -r requirements.txt
 
-# Needs models/model.pkl from `dvc repro` BEFORE docker build
+# Needs model.pkl in project root BEFORE docker build
 COPY app.py .
 COPY model.pkl .
+COPY src/ ./src/
+COPY reports/ ./reports/
+COPY data/raw/ ./data/raw/
 
 EXPOSE 8501
 

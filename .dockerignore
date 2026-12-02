@@ -9,8 +9,6 @@ __pycache__/
 .env
 .ipynb_checkpoints/
 
-data/
-src/
 mlruns/
 mlartifacts/
 iris_pipeline_hpt.py
