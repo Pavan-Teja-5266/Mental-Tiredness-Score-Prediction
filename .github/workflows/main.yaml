@@ -104,7 +104,7 @@ jobs:
         with:
           name: model-artifacts
           path: |
-            models/model.pkl
+            model.pkl
             reports/metrics.json
             reports/evaluation_details.json
             reports/model_selection.json
@@ -128,9 +128,7 @@ jobs:
           path: artifacts
 
       - name: Place model where the Dockerfile expects it
-        run: |
-          mkdir -p models
-          cp artifacts/models/model.pkl models/model.pkl
+        run: cp artifacts/model.pkl ./model.pkl
 
       - name: Build image
         run: docker build -t $IMAGE_NAME:latest .
